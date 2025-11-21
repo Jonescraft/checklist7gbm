@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Regra para a coleção 'users' e suas subcoleções
+    match /users/{userId}/{documents=**} {
+      // Permite que um usuário autenticado leia e escreva apenas em seus próprios documentos.
+      // O `request.auth.uid` do usuário que faz a solicitação deve corresponder ao `userId` no caminho do documento.
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

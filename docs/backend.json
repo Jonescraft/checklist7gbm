@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "Checklist": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Checklist",
+      "type": "object",
+      "description": "Represents a checklist for a specific piece of equipment or area, detailing the items to be inspected and their status.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the checklist tab (e.g., 'USB 266')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the checklist (e.g., 'MATERIAL DE COMBATE INCÊNDIO DO USB 266')."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date the checklist was created or last updated, formatted as DD/MM/YYYY."
+        },
+        "militaryPassing": {
+          "type": "string"
+        },
+        "militaryReceiving": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/entities/ChecklistItem"
+          }
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" }
+            },
+            "required": ["id", "label"]
+          }
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this checklist."
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "date",
+        "items",
+        "columns",
+        "userId"
+      ]
+    },
+    "ChecklistItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChecklistItem",
+      "type": "object",
+      "description": "Represents a single item within a checklist.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the checklist item."
+        },
+        "numero": {
+          "type": "string"
+        },
+        "qtd": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string",
+          "description": "Description of the item to be checked (e.g., 'ESTROBOS - DIANTEIROS')."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the item, either 'SA' (Sem Alteracao - No Change) or 'CA' (Com Alteracao - With Change)."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the alteration, if the status is 'CA'."
+        },
+        "image": {
+          "type": "string",
+          "description": "URL or path to an image of the item, if available."
+        }
+      },
+      "required": [
+        "id",
+        "numero",
+        "item",
+        "status"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}/checklists/{checklistId}",
+        "definition": {
+          "entityName": "Checklist",
+          "schema": {
+            "$ref": "#/entities/Checklist"
+          },
+          "description": "Stores user-specific checklists. Each document is a checklist owned by the user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "checklistId",
+              "description": "The unique identifier of the checklist."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
